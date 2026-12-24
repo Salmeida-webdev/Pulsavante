@@ -6,7 +6,7 @@
     "test": "node scripts/test.mjs",
     "check": "node --check dist/app.js && node --check dist/landing.js && node --check dist/card-art.js && node --check dist/public.js && node --check backend/worker.js",
     "test:visual": "node scripts/test-visual.mjs",
-    "build": "node scripts/build-security.mjs",
+    "build": "node scripts/build-bundle.mjs && node scripts/build-security.mjs",
     "test:distribution": "node scripts/test-distribution.mjs"
   }
 }

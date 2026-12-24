@@ -1,5 +1,64 @@
-import {landingMarkup,siteFooter} from './landing.js';
-import {cardArtwork,recordHighlights,recordLabel} from './card-art.js';
+const {landingMarkup,siteFooter}=(()=>{
+const logo = '<span class="brand"><svg viewBox="0 0 100 64" aria-hidden="true"><path fill="#14263d" d="M2 58 37 5h37c18 0 26 11 23 25-2-8-8-12-17-12H42z"/><path fill="#ff514b" d="m15 60 30-34h35c8 0 13-2 17-6-3 16-11 24-25 24H50L35 60z"/></svg>Pulsavante</span>';
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h5l3-8 4 13 3-8h3"/></svg>';
+const photo=(name,alt)=>'<img src="/assets/'+name+'.webp" alt="'+alt+'" loading="lazy" decoding="async" width="512" height="512">';
+const siteFooter=()=>'<footer class="footer"><span>DEMO · Dados e operações simulados</span><span>Desenvolvido por LMX Soluções Digitais/Segundo Almeida</span></footer>';
+function landingMarkup(lang='pt'){
+ const en=lang==='en', t=(pt,eng)=>en?eng:pt;
+ const features=[
+ ['Criação','editorial/camera',t('Estúdio de conteúdo','Content studio'),t('Crie peças para cada canal, revise versões e organize a produção.','Create channel-specific assets, review versions and organize production.'),'studio'],
+ ['Mídia','editorial/analytics',t('Inteligência de mídia','Media intelligence'),t('Explore investimento, receita e retorno por campanha e canal.','Explore spend, revenue and return by campaign and channel.'),'campaign'],
+ ['Planejamento','editorial/approval',t('Aprovação e calendário','Approval and calendar'),t('Acompanhe entregas e decisões em uma agenda editorial visual.','Track deliveries and decisions in a visual editorial calendar.'),'calendar'],
+ ['Fluxos','editorial/automation',t('Automações','Automations'),t('Organize respostas e acompanhe eventos em múltiplos canais.','Organize responses and track events across channels.'),'automation'],
+ ['Relacionamento','editorial/team',t('CRM e receita','CRM and revenue'),t('Conecte oportunidades, pedidos e pontos de contato da jornada.','Connect opportunities, orders and customer touchpoints.'),'lead'],
+ ['Análise','editorial/reports',t('Relatórios gerenciais','Management reports'),t('Consolide indicadores e exporte resultados por marca e período.','Consolidate metrics and export results by brand and period.'),'report']
+ ];
+ const cases=[['sport-4','Vértice Run',t('Moda esportiva','Sportswear'),t('Campanhas de movimento e aquisição.','Movement and acquisition campaigns.')],['food-4','Brasa Rua',t('Alimentação','Food'),t('Conteúdo de produto e relacionamento.','Product content and engagement.')],['tech-4','Nexo Circuito',t('Tecnologia','Technology'),t('Lançamentos e geração de oportunidades.','Launches and lead generation.')]];
+ return '<div class="landing-site" data-lang="'+lang+'"><div class="landing-dark"><header class="site-nav site-wrap"><a class="site-logo" href="/" data-act="home" aria-label="Pulsavante">'+logo+'</a><nav class="site-nav-links" aria-label="'+t('Navegação principal','Main navigation')+'"><a href="#solutions">'+t('Soluções','Solutions')+'</a><a href="#operation">'+t('Plataforma','Platform')+'</a><a href="#cases">Cases</a><a href="/'+(en?'en/agency/':'agencia/')+'">'+t('Agência','Agency')+'</a></nav><div class="site-nav-actions"><button class="language-btn" data-act="language" aria-label="'+t('Switch to English','Mudar para português')+'">'+(en?'PT':'EN')+'</button><button class="site-button site-button-outline" data-act="login">'+t('Entrar','Sign in')+'</button></div></header>  <main class="site-wrap"><section class="site-hero"><div class="hero-copy"><div class="site-kicker"><i></i>'+t('Plataforma de operações de mídia','Media operations platform')+'</div><h1>'+t('Campanhas em <em>ritmo de crescimento.</em>','Campaigns in <em>growth mode.</em>')+'</h1><p>'+t('Da criação à receita, conecte equipes, conteúdo e inteligência de mídia em uma operação visual para agências.','From creative to revenue, connect teams, content and media intelligence in one visual workspace for agencies.')+'</p><div class="site-actions"><button class="site-button site-button-primary" data-act="login">'+t('Explorar plataforma','Explore platform')+arrow+'</button><a class="site-button site-button-outline" href="#solutions">'+t('Conhecer soluções','Explore solutions')+'</a></div></div>  <figure class="hero-art"><img src="/assets/editorial/pulso-hero.webp" srcset="/assets/editorial/pulso-hero-small.webp 800w, /assets/editorial/pulso-hero.webp 1440w" sizes="(max-width: 760px) 100vw, 53vw" alt="'+t('Composição fotográfica de acrílico vermelho sobre metal','Red acrylic sculpture on metal')+'" width="1440" height="960" fetchpriority="high" decoding="async"><figcaption><span>PULSAVANTE / STUDIO</span><span>IDENTIDADE VISUAL</span></figcaption></figure></section></main></div>  <main class="site-content site-wrap"><section class="site-section" id="solutions"><div class="site-section-head"><div><div class="site-kicker light"><i></i>'+t('Soluções','Solutions')+'</div><h2>'+t('Uma operação conectada.','One connected operation.')+'</h2></div><p>'+t('Ferramentas para criar, acompanhar e melhorar cada etapa da campanha.','Tools to create, track and improve every campaign stage.')+'</p></div>  <div class="site-feature-grid">'+features.map(([num,im,title,desc,target])=>'<article class="site-feature"><div class="feature-media">'+photo(im,title)+'<span>'+num+'</span></div><div class="feature-copy"><h3>'+title+'</h3><p>'+desc+'</p><button class="text-action" data-act="openFeature" data-id="'+target+'">'+t('Explorar recurso','Explore feature')+arrow+'</button></div></article>').join('')+'</div></section>  <section class="operation-section" id="operation"><div class="operation-copy"><div class="site-kicker"><i></i>'+t('Visão da plataforma','Platform overview')+'</div><h2>'+t('Decisões com contexto.','Decisions with context.')+'</h2><p>'+t('Compare canais, acompanhe a evolução e navegue dos indicadores aos detalhes de cada campanha.','Compare channels, track progress and move from metrics to campaign details.')+'</p><button class="site-button site-button-primary" data-act="openFeature" data-id="dashboard">'+t('Abrir painel','Open dashboard')+arrow+'</button></div>  <div class="preview-ui" aria-label="'+t('Prévia visual do painel','Dashboard preview')+'"><div class="preview-bar"><span class="preview-dots">● ● ●</span><b>Pulsavante</b><span>↗</span></div><div class="preview-content"><span class="preview-label">'+t('VISÃO DE MÍDIA','MEDIA OVERVIEW')+'</span><div class="preview-metrics"><div><small>ROAS</small><strong>7,0×</strong></div><div><small>'+t('Receita','Revenue')+'</small><strong>R$ 16,8 mil</strong></div></div><svg viewBox="0 0 480 150" role="img" aria-label="'+t('Evolução de receita','Revenue trend')+'"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6258" stop-opacity=".4"/><stop offset="1" stop-color="#ff6258" stop-opacity="0"/></linearGradient></defs><path d="M0 35h480M0 75h480M0 115h480" stroke="#dce3ef"/><path d="M0 125 45 103 88 110 137 75 185 83 230 54 277 66 323 39 369 48 425 21 480 8V150H0Z" fill="url(#area)"/><path d="M0 125 45 103 88 110 137 75 185 83 230 54 277 66 323 39 369 48 425 21 480 8" fill="none" stroke="#f34e46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section>  <section class="site-section" id="cases"><div class="site-section-head"><div><div class="site-kicker light"><i></i>Cases</div><h2>'+t('Três marcas, campanhas distintas.','Three brands, distinct campaigns.')+'</h2></div><p>'+t('Conheça as entregas e os materiais de cada operação.','Explore the deliverables and materials for each brand.')+'</p></div><div class="case-grid">'+cases.map(([im,name,sector,desc],i)=>'<article class="case-card"><div class="case-image">'+photo(im,name)+'<span>'+sector+'</span></div><div class="case-copy"><small>'+sector+'</small><h3>'+name+'</h3><p>'+desc+'</p><button class="text-action" data-act="materials">'+t('Ver materiais','View materials')+arrow+'</button></div></article>').join('')+'</div></section>  <section class="site-cta"><div><div class="site-kicker"><i></i>Pulsavante</div><h2>'+t('Sua operação em movimento.','Your operation in motion.')+'</h2></div><button class="site-button site-button-primary" data-act="contact">'+t('Solicitar diagnóstico','Request a consultation')+arrow+'</button></section></main>'+siteFooter()+'</div>';
+}
+
+return {landingMarkup,siteFooter};
+})();
+const {cardArtwork,recordHighlights,recordLabel}=(()=>{
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels={campaign:'Campanha',post:'Conteúdo',ad:'Criativo',brand:'Marca',asset:'Material',client:'Cliente',agency:'Agência',social:'Canal social',adaccount:'Conta de mídia',adset:'Público',automation:'Automação',lead:'Oportunidade',order:'Pedido',experiment:'Experimento',task:'Atividade',message:'Conversa',comment:'Comentário',cms:'Página',request:'Solicitação',report:'Relatório',identity:'Identidade'};
+const recordLabel=type=>labels[type]||'Registro';
+function cardArtwork(r){
+ const d=r.data||{},type=r.type||'';
+ const src=['campaign','post','ad','brand','asset'].includes(type)&&/^\/assets\/[\w/.-]+\.(webp|png|jpe?g)$/i.test(d.image||'')?d.image:'';
+ const file=type==='asset'&&/^image\/(png|jpeg|webp)$/.test(d.contentType||'')?r.id:['post','ad'].includes(type)&&typeof d.assetId==='string'?d.assetId:'';
+ if(!src&&!file)return '';
+ return '<div class="card-art"><span class="art-caption">'+esc(recordLabel(type))+'</span>'+
+ (src?'<img data-card-image src="'+esc(src)+'" alt="" loading="lazy" decoding="async">':'<span class="preview-pending">Prévia do material</span><img data-card-image data-file-id="'+esc(file)+'" alt="" hidden>')+'</div>';
+}
+const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const number=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const date=v=>{if(!v||!/^\d{4}-\d{2}-\d{2}/.test(String(v)))return '';let d=new Date(String(v).slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?'':d.toLocaleDateString('pt-BR')};
+function recordHighlights(r){
+ const d=r.data||{},type=r.type,items=[];
+ const add=(label,value)=>{if(value!==undefined&&value!==null&&value!=='')items.push([label,String(value)])};
+ const amount=(label,v)=>{if(typeof v==='number'&&Number.isFinite(v))add(label,currency.format(v))};
+ const count=(label,v)=>{if(typeof v==='number'&&Number.isFinite(v))add(label,number.format(v))};
+ if(type==='campaign'){amount('Investimento',d.spend);amount('Receita',d.revenue);add('Objetivo',d.objective)}
+ else if(type==='post'||type==='ad'){add('Canal',d.network);add('Data',date(d.date))}
+ else if(type==='social'){count('Seguidores',d.followers);add('Canal',d.network)}
+ else if(type==='adaccount'){amount('Orçamento',d.budget);add('Canal',d.network)}
+ else if(type==='adset'){add('Canal',d.network);add('Público',d.audience)}
+ else if(type==='automation'){add('Palavra-chave',d.keyword);add('Canal',d.network)}
+ else if(type==='lead'||type==='order'){amount(type==='order'?'Valor':'Valor estimado',d.amount);add('Data',date(d.date))}
+ else if(type==='task'||type==='request'){add('Prioridade',d.priority);add('Prazo',date(d.due||d.date))}
+ else if(type==='brand'||type==='identity'){add('Segmento',d.segment);add('Tom de voz',d.tone)}
+ else if(type==='message'||type==='comment'){add('Canal',d.network);add('Data',date(d.date))}
+ else if(type==='asset'){add('Formato',d.contentType||d.format)}
+ else if(type==='report'){add('Período',d.period);amount('Receita',d.metrics?.revenue)}
+ else if(type==='experiment'){add('Canal',d.network);add('Objetivo',d.objective)}
+ else if(type==='client'||type==='agency'){amount('Orçamento mensal',d.monthlyBudget);add('Contrato',d.contract)}
+ const rows=items.slice(0,2);
+ return rows.length?'<div class="record-facts">'+rows.map(([k,v])=>'<div><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>').join('')+'</div>':'';
+}
+
+return {cardArtwork,recordHighlights,recordLabel};
+})();
 const API='https://pulsavante-netlify-api.segundolmx.workers.dev';
 const $=s=>document.querySelector(s),app=$('#app'),overlay=$('#overlay');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
