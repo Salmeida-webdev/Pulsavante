@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'sha256-XkHxO9ai9xBmJ4+R5BC33Bif8Npanqu1RDa9ebO05us=' 'sha256-hLc00pVnvfNt3tT5oel5h3YEdLqilbHA0BfKuL7TyPQ=' 'strict-dynamic' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://pulsavante-netlify-api.segundolmx.workers.dev; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/assets/*
+  Cache-Control: public, max-age=86400
+/materials/*
+  Cache-Control: public, max-age=86400

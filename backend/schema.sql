@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL, agency TEXT NOT NULL, brand TEXT, salt TEXT NOT NULL, hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, agency TEXT NOT NULL, brand TEXT NOT NULL DEFAULT '', type TEXT NOT NULL, title TEXT NOT NULL, status TEXT NOT NULL, data TEXT NOT NULL DEFAULT '{}', version INTEGER NOT NULL DEFAULT 1, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_records_scope ON records(agency,brand,type,updated);
+CREATE INDEX IF NOT EXISTS ix_records_type ON records(agency,type,status);
+CREATE TABLE IF NOT EXISTS audit (id TEXT PRIMARY KEY, agency TEXT NOT NULL, brand TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL, created TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_audit_scope ON audit(agency,brand,created);
+CREATE TABLE IF NOT EXISTS events (agency TEXT NOT NULL, event_key TEXT NOT NULL, brand TEXT NOT NULL, kind TEXT NOT NULL, result TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY(agency,event_key));
+CREATE TABLE IF NOT EXISTS user_permissions (user_id TEXT PRIMARY KEY REFERENCES users(id), permissions TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS record_versions (record_id TEXT NOT NULL, version INTEGER NOT NULL, snapshot TEXT NOT NULL, created TEXT NOT NULL, PRIMARY KEY(record_id,version));
+CREATE TABLE IF NOT EXISTS user_brands (user_id TEXT NOT NULL REFERENCES users(id), brand TEXT NOT NULL, PRIMARY KEY(user_id,brand));

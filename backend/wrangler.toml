@@ -1,0 +1,23 @@
+name = "pulsavante-netlify-api"
+main = "worker.js"
+compatibility_date = "2026-12-23"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pulsavante-demo"
+database_id = "fef5460e-1b7e-443b-a654-32636ec20a9f"
+
+[[d1_databases]]
+binding = "PROD_DB"
+database_name = "pulsavante-operacional"
+database_id = "bad5e609-9f37-4a50-846a-e6bdf72a3844"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "pulsavante-assets"
+
+[ai]
+binding = "AI"

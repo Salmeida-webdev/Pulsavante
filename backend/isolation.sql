@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS demo_workspaces (id TEXT PRIMARY KEY, created INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS demo_members (user_id TEXT PRIMARY KEY, workspace TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_demo_members_workspace ON demo_members(workspace);
+CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS public_contacts (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL, consent INTEGER NOT NULL, created TEXT NOT NULL);
